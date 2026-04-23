@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code ガイド | 初心者向け完全解説</title>
+  <meta name="description" content="Anthropic の AI 搭載 CLI ツール「Claude Code」の初心者向け完全ガイド。インストール方法、基本機能、MCP・スキル・フックの使い方、スラッシュコマンド一覧を日本語で解説。">
+  <meta property="og:title" content="Claude Code ガイド | 初心者向け完全解説">
+  <meta property="og:description" content="コードの読み書きから Git 操作、ブラウザ操作まで、開発をまるごとサポートする AI ツールの使い方ガイド。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">コンテンツへスキップ</a>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">&#9670;</span>
+        <span>Claude Code</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#install">始め方</a></li>
+        <li><a href="#features">基本機能</a></li>
+        <li><a href="#usecases">使い方例</a></li>
+        <li><a href="#extensions">拡張機能</a></li>
+        <li><a href="#plugins">プラグイン</a></li>
+        <li><a href="#workflow">推奨方法</a></li>
+        <li><a href="#commands">コマンド</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="badge fade-in">初心者向けガイド</div>
+      <h1 class="hero-title fade-in">
+        <span class="gradient-text">Claude Code</span> で<br>
+        開発が変わる
+      </h1>
+      <p class="hero-desc fade-in">
+        Anthropic が提供する AI 搭載 CLI ツール。<br>
+        コードの読み書きから Git 操作、ブラウザ操作まで、<br>
+        あなたの開発をまるごとサポートします。
+      </p>
+      <div class="hero-actions fade-in">
+        <a href="#install" class="btn btn-primary">始めてみる</a>
+        <a href="#features" class="btn btn-ghost">機能を見る</a>
+      </div>
+      <div class="hero-code fade-in">
+        <div class="code-window">
+          <div class="code-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="code-title">terminal</span>
+          </div>
+          <pre class="code-body"><span class="c-dim">$</span> <span class="c-purple">claude</span>
+<span class="c-green">✓</span> Claude Code が起動しました
+<span class="c-dim">&gt;</span> <span class="c-white">このプロジェクトのバグを見つけて修正して</span>
+<span class="c-orange">◆</span> ファイルを分析中...
+<span class="c-green">✓</span> src/app.js の42行目にバグを発見・修正しました</pre>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>スクロールして詳細を見る</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">GETTING STARTED</span>
+        <h2>インストール・始め方</h2>
+        <p>3ステップで Claude Code を使い始められます</p>
+      </div>
+
+      <div class="steps fade-in">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Node.js をインストール</h3>
+            <p>Claude Code の実行には Node.js 18以上が必要です。</p>
+            <a href="https://nodejs.org" class="step-link" target="_blank" rel="noopener">nodejs.org からダウンロード →</a>
+          </div>
+        </div>
+
+        <div class="step-connector"></div>
+
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Claude Code をインストール</h3>
+            <p>ターミナルで以下のコマンドを実行します。</p>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span>bash</span>
+                <button class="copy-btn" data-code="npm install -g @anthropic-ai/claude-code">コピー</button>
+              </div>
+              <pre><span class="c-dim">$</span> npm install -g <span class="c-orange">@anthropic-ai/claude-code</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-connector"></div>
+
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>起動する</h3>
+            <p>プロジェクトのフォルダで <code>claude</code> と打つだけ。初回は Anthropic アカウントでの認証が求められます。</p>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span>bash</span>
+                <button class="copy-btn" data-code="claude">コピー</button>
+              </div>
+              <pre><span class="c-dim">$</span> <span class="c-purple">claude</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="install-alt fade-in">
+        <div class="alt-card">
+          <div class="alt-icon">&#9635;</div>
+          <div class="alt-body">
+            <h4>VS Code 拡張機能でも使える</h4>
+            <p>VS Code の拡張機能マーケットプレイスで <strong>「Claude Code」</strong> を検索してインストール。エディタのサイドパネルから直接利用できます。ターミナルを開かなくてもOK。</p>
+          </div>
+        </div>
+        <div class="alt-card">
+          <div class="alt-icon">&#9670;</div>
+          <div class="alt-body">
+            <h4>claude.ai/code でも使える</h4>
+            <p>ブラウザ上の Web アプリとしても利用可能。インストール不要で今すぐ試せます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-dark" id="features">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">FEATURES</span>
+        <h2>基本機能 — できること</h2>
+        <p>Claude Code はコーディングに関するほぼすべてのタスクをこなせます</p>
+      </div>
+
+      <div class="features-grid fade-in">
+        <div class="feature-card">
+          <div class="feature-icon">&#128196;</div>
+          <h3>ファイル読み書き・編集</h3>
+          <p>プロジェクト内のファイルを読み込み、バグ修正や新機能追加を自動で行います。差分だけを確認してから適用できます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128269;</div>
+          <h3>コード検索・分析</h3>
+          <p>大規模なコードベースでも、関数やクラスをまたいで関連箇所を横断検索。「この処理がどこで使われているか」を即座に特定。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128187;</div>
+          <h3>ターミナルコマンド実行</h3>
+          <p>テストの実行、ビルド、パッケージインストールなど、シェルコマンドを直接実行。結果をもとに次の行動を自動で判断します。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128336;</div>
+          <h3>Git 操作</h3>
+          <p>git status、diff、commit、PR作成まで自然言語で指示できます。コミットメッセージの生成も得意です。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127760;</div>
+          <h3>Web 検索・URL取得</h3>
+          <p>最新のライブラリドキュメントや Stack Overflow の回答を検索して参照。情報収集から実装まで一気に進められます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128640;</div>
+          <h3>ブラウザ操作</h3>
+          <p>Playwright MCP と組み合わせることで、ログイン・フォーム入力・スクレイピングなどブラウザ操作を自動化できます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129302;</div>
+          <h3>サブエージェント</h3>
+          <p>複数の AI エージェントを並列で動かし、大規模タスクを分割処理。調査・実装・テストを同時進行できます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128220;</div>
+          <h3>メモリ・コンテキスト管理</h3>
+          <p>CLAUDE.md ファイルでプロジェクト固有のルールを記述。会話をまたいで記憶を保持するメモリシステムも搭載。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="section" id="usecases">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">USE CASES</span>
+        <h2>実際の使い方 — こんなことができる</h2>
+        <p>自然言語で指示するだけ。複雑な操作は一切不要です</p>
+      </div>
+
+      <div class="usecases-grid fade-in">
+
+        <div class="usecase-card">
+          <div class="usecase-tag">バグ修正</div>
+          <div class="usecase-icon">&#128027;</div>
+          <h3>エラーをそのまま投げるだけで直してくれる</h3>
+          <p>スタックトレースをそのままペーストするだけ。原因ファイル・行番号を特定し、修正まで一気に行います。</p>
+          <div class="mini-terminal">
+            <div class="mt-line"><span class="c-dim">&gt;</span> <span class="c-white">このエラーを直して: TypeError: Cannot read properties of undefined (reading 'map')</span></div>
+            <div class="mt-line"><span class="c-orange">◆</span> <span class="c-dim">src/components/List.jsx を確認中...</span></div>
+            <div class="mt-line"><span class="c-orange">◆</span> <span class="c-dim">32行目: data が undefined の場合の処理が不足</span></div>
+            <div class="mt-line"><span class="c-green">✓</span> <span class="c-white">初期値 [] を追加して修正しました</span></div>
+          </div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-tag">機能実装</div>
+          <div class="usecase-icon">&#128640;</div>
+          <h3>「〇〇を追加して」だけで設計から実装まで</h3>
+          <p>プロジェクト構造を把握したうえで設計プランを提示。承認後に複数ファイルをまたいで実装します。</p>
+          <div class="mini-terminal">
+            <div class="mt-line"><span class="c-dim">&gt;</span> <span class="c-white">ユーザー認証機能（JWT）を追加して</span></div>
+            <div class="mt-line"><span class="c-orange">◆</span> <span class="c-dim">プロジェクト構造を分析中...</span></div>
+            <div class="mt-line"><span class="c-orange">◆</span> <span class="c-dim">実装プラン: middleware / API / フォーム の3ファイル</span></div>
+            <div class="mt-line"><span class="c-green">✓</span> <span class="c-white">3ファイルを作成・変更しました</span></div>
+          </div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-tag">コードレビュー</div>
+          <div class="usecase-icon">&#128269;</div>
+          <h3>/review でワンコマンドの品質チェック</h3>
+          <p>PR の変更内容を自動で分析。型安全性・テストカバレッジ・セキュリティリスクを一覧で報告します。</p>
+          <div class="mini-terminal">
+            <div class="mt-line"><span class="c-dim">&gt;</span> <span class="c-purple">/review</span></div>
+            <div class="mt-line"><span class="c-orange">◆</span> <span class="c-dim">変更ファイルを分析中...</span></div>
+            <div class="mt-line"><span class="c-white">&nbsp;&nbsp;・型安全性の問題 2件を検出</span></div>
+            <div class="mt-line"><span class="c-white">&nbsp;&nbsp;・テスト不足の箇所 3件を指摘</span></div>
+            <div class="mt-line"><span class="c-white">&nbsp;&nbsp;・パフォーマンス改善の提案 1件</span></div>
+          </div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-tag">テスト作成</div>
+          <div class="usecase-icon">&#9989;</div>
+          <h3>関数を指定するだけでテストを自動生成</h3>
+          <p>関数の実装を読み取り、正常系・異常系・エッジケースを網羅したテストコードを自動で書きます。</p>
+          <div class="mini-terminal">
+            <div class="mt-line"><span class="c-dim">&gt;</span> <span class="c-white">src/utils/format.js のテストを書いて</span></div>
+            <div class="mt-line"><span class="c-orange">◆</span> <span class="c-dim">関数の挙動を分析中...</span></div>
+            <div class="mt-line"><span class="c-green">✓</span> <span class="c-white">format.test.js を作成しました</span></div>
+            <div class="mt-line"><span class="c-dim">&nbsp;&nbsp;12テストケース（エッジケース含む）</span></div>
+          </div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-tag">リファクタリング</div>
+          <div class="usecase-icon">&#128260;</div>
+          <h3>コードの品質を一括で改善してもらう</h3>
+          <p>/simplify スキルで変更済みコードを精査。重複排除・可読性向上・不要な複雑さの削除を自動提案します。</p>
+          <div class="mini-terminal">
+            <div class="mt-line"><span class="c-dim">&gt;</span> <span class="c-purple">/simplify</span></div>
+            <div class="mt-line"><span class="c-orange">◆</span> <span class="c-dim">変更コードをレビュー中...</span></div>
+            <div class="mt-line"><span class="c-white">&nbsp;&nbsp;・重複ロジックを共通関数に統合</span></div>
+            <div class="mt-line"><span class="c-green">✓</span> <span class="c-white">3箇所を簡略化しました</span></div>
+          </div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-tag">ドキュメント</div>
+          <div class="usecase-icon">&#128221;</div>
+          <h3>README や仕様書も自動生成できる</h3>
+          <p>プロジェクトのコードを読み取って README を自動生成。API仕様書やコメントの追加も得意です。</p>
+          <div class="mini-terminal">
+            <div class="mt-line"><span class="c-dim">&gt;</span> <span class="c-white">このプロジェクトの README を日本語で書いて</span></div>
+            <div class="mt-line"><span class="c-orange">◆</span> <span class="c-dim">コード構造・依存関係を解析中...</span></div>
+            <div class="mt-line"><span class="c-green">✓</span> <span class="c-white">README.md を作成しました</span></div>
+            <div class="mt-line"><span class="c-dim">&nbsp;&nbsp;セットアップ / 使い方 / API一覧 を含む</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MCP / Skills / Hooks -->
+  <section class="section section-dark" id="extensions">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">EXTENSIONS</span>
+        <h2>MCP・スキル・フック</h2>
+        <p>Claude Code をさらに強力にする拡張機能の仕組み</p>
+      </div>
+
+      <div class="tab-container fade-in">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="mcp">MCP</button>
+          <button class="tab-btn" data-tab="skills">スキル</button>
+          <button class="tab-btn" data-tab="hooks">フック</button>
+        </div>
+
+        <div class="tab-panels">
+          <!-- MCP -->
+          <div class="tab-panel active" id="tab-mcp">
+            <div class="tab-panel-inner">
+              <div class="tab-text">
+                <h3>MCP (Model Context Protocol)</h3>
+                <p>Claude と外部ツールやサービスを繋ぐ標準プロトコルです。MCP サーバーを追加することで、Claude Code が扱えるツールを自由に拡張できます。</p>
+                <ul class="feature-list">
+                  <li>ブラウザ操作（Playwright）</li>
+                  <li>GitHub / Linear との連携</li>
+                  <li>データベースへのアクセス</li>
+                  <li>カスタムAPIの呼び出し</li>
+                  <li>独自ツールの追加</li>
+                </ul>
+                <div class="code-block">
+                  <div class="code-block-header">
+                    <span>設定例 (.claude/settings.json)</span>
+                    <button class="copy-btn">コピー</button>
+                  </div>
+                  <pre>{
+  <span class="c-purple">"mcpServers"</span>: {
+    <span class="c-purple">"playwright"</span>: {
+      <span class="c-orange">"command"</span>: <span class="c-green">"npx"</span>,
+      <span class="c-orange">"args"</span>: [<span class="c-green">"@playwright/mcp"</span>]
+    }
+  }
+}</pre>
+                </div>
+              </div>
+              <div class="tab-visual">
+                <div class="flow-diagram">
+                  <div class="flow-node node-claude">Claude Code</div>
+                  <div class="flow-arrow">&#8595;</div>
+                  <div class="flow-node node-mcp">MCP Protocol</div>
+                  <div class="flow-row">
+                    <div class="flow-leaf">ブラウザ</div>
+                    <div class="flow-leaf">GitHub</div>
+                    <div class="flow-leaf">DB</div>
+                    <div class="flow-leaf">API</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="tab-panel" id="tab-skills">
+            <div class="tab-panel-inner">
+              <div class="tab-text">
+                <h3>スキル (Skill)</h3>
+                <p><code>/スキル名</code> の形式で呼び出せる専門エージェントです。特定のタスクに特化した手順を持ち、複雑な処理を一発でこなします。</p>
+                <ul class="feature-list">
+                  <li><code>/review</code> — PR のコードレビュー</li>
+                  <li><code>/security-review</code> — セキュリティ診断</li>
+                  <li><code>/init</code> — CLAUDE.md の初期化</li>
+                  <li><code>/ultrareview</code> — マルチエージェントレビュー（有料）</li>
+                  <li><code>/simplify</code> — コードの品質改善</li>
+                  <li><code>/schedule</code> — タスクのスケジュール登録</li>
+                  <li><code>/loop</code> — 定期実行タスクの設定</li>
+                </ul>
+                <div class="code-block">
+                  <div class="code-block-header"><span>使用例</span></div>
+                  <pre><span class="c-dim">&gt;</span> <span class="c-purple">/review</span>
+<span class="c-green">◆</span> PR #42 を分析中...
+<span class="c-white">  ・型安全性の問題を3件検出</span>
+<span class="c-white">  ・テストカバレッジが低い箇所を指摘</span></pre>
+                </div>
+              </div>
+              <div class="tab-visual">
+                <div class="skill-cards">
+                  <div class="skill-chip">/review</div>
+                  <div class="skill-chip">/security-review</div>
+                  <div class="skill-chip">/init</div>
+                  <div class="skill-chip">/simplify</div>
+                  <div class="skill-chip">/ultrareview</div>
+                  <div class="skill-chip">/schedule</div>
+                  <div class="skill-chip">/loop</div>
+                  <div class="skill-chip skill-custom">+ カスタム追加可</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hooks -->
+          <div class="tab-panel" id="tab-hooks">
+            <div class="tab-panel-inner">
+              <div class="tab-text">
+                <h3>フック (Hooks)</h3>
+                <p>ツール実行の前後に自動で走るシェルコマンドを登録できます。フォーマットの自動実行や通知の送信など、繰り返し作業を自動化できます。</p>
+                <ul class="feature-list">
+                  <li>ファイル保存後に自動フォーマット</li>
+                  <li>コミット前にテストを自動実行</li>
+                  <li>ツール使用時に Slack 通知</li>
+                  <li>特定条件でのブロック処理</li>
+                </ul>
+                <div class="code-block">
+                  <div class="code-block-header">
+                    <span>設定例 (.claude/settings.json)</span>
+                    <button class="copy-btn">コピー</button>
+                  </div>
+                  <pre>{
+  <span class="c-purple">"hooks"</span>: {
+    <span class="c-purple">"PostToolUse"</span>: [{
+      <span class="c-orange">"matcher"</span>: <span class="c-green">"Write"</span>,
+      <span class="c-orange">"hooks"</span>: [{
+        <span class="c-orange">"type"</span>: <span class="c-green">"command"</span>,
+        <span class="c-orange">"command"</span>: <span class="c-green">"prettier --write ."</span>
+      }]
+    }]
+  }
+}</pre>
+                </div>
+              </div>
+              <div class="tab-visual">
+                <div class="hook-flow">
+                  <div class="hook-step">ツール実行</div>
+                  <div class="hook-timing">PreToolUse</div>
+                  <div class="hook-step hook-main">Claude の処理</div>
+                  <div class="hook-timing">PostToolUse</div>
+                  <div class="hook-step">完了</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plugins -->
+  <section class="section" id="plugins">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">PLUGINS</span>
+        <h2>おすすめプラグイン</h2>
+        <p>初心者が最初に入れておくべき MCP・ツール一覧</p>
+      </div>
+
+      <div class="plugins-grid fade-in">
+        <div class="plugin-card featured">
+          <div class="plugin-badge">おすすめ No.1</div>
+          <div class="plugin-icon">&#127800;</div>
+          <h3>Playwright MCP</h3>
+          <p>ブラウザを自動操作できるようになります。Web サイトの確認・スクレイピング・フォーム操作まで自然言語で指示するだけ。</p>
+          <div class="code-block small">
+            <div class="code-block-header">
+              <span>bash</span>
+              <button class="copy-btn" data-code="npx @playwright/mcp">コピー</button>
+            </div>
+            <pre>npx <span class="c-orange">@playwright/mcp</span></pre>
+          </div>
+          <div class="plugin-tags">
+            <span class="tag">ブラウザ操作</span>
+            <span class="tag">スクレイピング</span>
+            <span class="tag">テスト自動化</span>
+          </div>
+        </div>
+
+        <div class="plugin-card">
+          <div class="plugin-icon">&#128008;</div>
+          <h3>GitHub MCP</h3>
+          <p>GitHub の PR 作成・Issue 管理・コードレビューを Claude から直接操作。チーム開発の効率が大幅アップ。</p>
+          <div class="plugin-tags">
+            <span class="tag">PR管理</span>
+            <span class="tag">Issue</span>
+            <span class="tag">レビュー</span>
+          </div>
+        </div>
+
+        <div class="plugin-card">
+          <div class="plugin-icon">&#128193;</div>
+          <h3>Filesystem MCP</h3>
+          <p>プロジェクト外のファイルへのアクセスや、より高度なファイル操作が可能になります。</p>
+          <div class="plugin-tags">
+            <span class="tag">ファイル操作</span>
+            <span class="tag">ディレクトリ</span>
+          </div>
+        </div>
+
+        <div class="plugin-card">
+          <div class="plugin-icon">&#9635;</div>
+          <h3>VS Code 拡張機能</h3>
+          <p>エディタに統合された Claude Code。ターミナルを開かずにサイドパネルから操作でき、コードとチャットを並べて使えます。</p>
+          <div class="plugin-tags">
+            <span class="tag">エディタ統合</span>
+            <span class="tag">IDE</span>
+          </div>
+        </div>
+
+        <div class="plugin-card">
+          <div class="plugin-icon">&#128196;</div>
+          <h3>Linear MCP</h3>
+          <p>プロジェクト管理ツール Linear のチケットを Claude から操作。タスクの確認・更新・作成をまとめて処理できます。</p>
+          <div class="plugin-tags">
+            <span class="tag">タスク管理</span>
+            <span class="tag">Linear</span>
+          </div>
+        </div>
+
+        <div class="plugin-card">
+          <div class="plugin-icon">&#128172;</div>
+          <h3>Slack MCP</h3>
+          <p>Slack チャンネルの読み書きが可能になります。フック設定と組み合わせて、作業完了時の自動通知にも使えます。</p>
+          <div class="plugin-tags">
+            <span class="tag">通知</span>
+            <span class="tag">チャット連携</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section class="section section-dark" id="workflow">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">BEST PRACTICES</span>
+        <h2>アプリ・サイト作成時の推奨方法</h2>
+        <p>Claude Code を最大限に活かすための実践テクニック</p>
+      </div>
+
+      <div class="workflow-grid fade-in">
+        <div class="workflow-card primary-card">
+          <div class="workflow-num">01</div>
+          <div class="wf-icon">&#128221;</div>
+          <h3>プランモードを使う</h3>
+          <p>実装前に <code>/plan</code> でプランモードを起動。Claude が設計を提案し、あなたが承認してから実装を開始します。</p>
+          <p>いきなり実装させるより、<strong>計画 → 確認 → 実行</strong> のサイクルを踏むことで、大幅な手戻りを防げます。</p>
+          <div class="code-block small">
+            <div class="code-block-header">
+              <span>使用例</span>
+              <button class="copy-btn" data-code="/plan">コピー</button>
+            </div>
+            <pre><span class="c-dim">&gt;</span> <span class="c-purple">/plan</span>
+<span class="c-green">◆</span> 実装プランを作成します...</pre>
+          </div>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">02</div>
+          <div class="wf-icon">&#129302;</div>
+          <h3>サブエージェントを活用する</h3>
+          <p>大きなタスクは複数のサブエージェントに分割して並列処理させましょう。例えば「フロントエンドの実装」と「テストの作成」を同時に進行できます。</p>
+          <div class="tip-box">
+            <span class="tip-label">TIP</span>
+            調査・実装・レビューを別エージェントに担当させると品質が上がります
+          </div>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">03</div>
+          <div class="wf-icon">&#128196;</div>
+          <h3>CLAUDE.md を作成する</h3>
+          <p>プロジェクトのルートに <code>CLAUDE.md</code> を置くと、毎回説明しなくてもプロジェクトのルールや構成を Claude が把握します。</p>
+          <div class="code-block small">
+            <div class="code-block-header">
+              <span>CLAUDE.md の例</span>
+              <button class="copy-btn" data-code="# CLAUDE.md&#10;- TypeScript を使用&#10;- テストは Vitest&#10;- コメントは日本語で">コピー</button>
+            </div>
+            <pre><span class="c-dim"># CLAUDE.md の例</span>
+<span class="c-white">- TypeScript を使用</span>
+<span class="c-white">- テストは Vitest</span>
+<span class="c-white">- コメントは日本語で</span></pre>
+          </div>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">04</div>
+          <div class="wf-icon">&#128737;</div>
+          <h3>権限設定を整える</h3>
+          <p>よく使うコマンドは <code>.claude/settings.json</code> の <code>allowedTools</code> に追加しておくと、毎回の許可確認が不要になります。</p>
+          <div class="code-block small">
+            <div class="code-block-header">
+              <span>.claude/settings.json</span>
+              <button class="copy-btn">コピー</button>
+            </div>
+            <pre>{
+  <span class="c-purple">"allowedTools"</span>: [
+    <span class="c-green">"Bash(npm run *)"</span>,
+    <span class="c-green">"Bash(git *)"</span>
+  ]
+}</pre>
+          </div>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">05</div>
+          <div class="wf-icon">&#128203;</div>
+          <h3>タスクを明確に伝える</h3>
+          <p>「〇〇をいい感じに」より「〇〇ファイルの△△関数を修正して、□□の条件を追加して」のように具体的な指示が効果的です。</p>
+          <ul class="do-list">
+            <li class="do">具体的なファイル名・関数名を指定する</li>
+            <li class="do">期待する出力・挙動を説明する</li>
+            <li class="dont">「いい感じに」「よろしく」だけで終わらせない</li>
+          </ul>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">06</div>
+          <div class="wf-icon">&#128260;</div>
+          <h3>メモリを活用する</h3>
+          <p>「〇〇を覚えておいて」と伝えると、Claude がメモリに保存して次の会話でも活用します。チームのルールや好みの設定を記録しておくと便利です。</p>
+          <div class="tip-box">
+            <span class="tip-label">TIP</span>
+            「〜を忘れて」で記憶を削除することもできます
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commands -->
+  <section class="section" id="commands">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">SLASH COMMANDS</span>
+        <h2>スラッシュコマンド一覧</h2>
+        <p><code>/</code> で始まる特殊コマンドで Claude Code をすばやく操作できます</p>
+      </div>
+
+      <div class="commands-wrapper fade-in">
+        <div class="cmd-group">
+          <h3 class="cmd-group-title">組み込みコマンド</h3>
+          <div class="cmd-grid">
+            <div class="cmd-card">
+              <code class="cmd-name">/help</code>
+              <span class="cmd-desc">使い方・コマンド一覧を表示</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/clear</code>
+              <span class="cmd-desc">会話履歴をクリアして新鮮な状態に</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/compact</code>
+              <span class="cmd-desc">会話を圧縮してコンテキスト節約</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/config</code>
+              <span class="cmd-desc">テーマ・設定を変更</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/cost</code>
+              <span class="cmd-desc">このセッションのトークン・コストを確認</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/model</code>
+              <span class="cmd-desc">使用する Claude モデルを変更</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/memory</code>
+              <span class="cmd-desc">保存されたメモリを管理・編集</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/doctor</code>
+              <span class="cmd-desc">環境の問題を自動診断</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/fast</code>
+              <span class="cmd-desc">高速モード（Opus）の切り替え</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/plan</code>
+              <span class="cmd-desc">実装前に設計プランを作成・承認</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/vim</code>
+              <span class="cmd-desc">Vim キーバインドの切り替え</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/pr-comments</code>
+              <span class="cmd-desc">GitHub PR のコメントを取得</span>
+              <span class="cmd-badge cmd-badge-builtin">標準</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmd-group">
+          <h3 class="cmd-group-title">スキル（拡張コマンド）</h3>
+          <div class="cmd-grid">
+            <div class="cmd-card">
+              <code class="cmd-name">/review</code>
+              <span class="cmd-desc">PR のコードを自動レビュー</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/security-review</code>
+              <span class="cmd-desc">変更コードのセキュリティ診断</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/init</code>
+              <span class="cmd-desc">CLAUDE.md をプロジェクト用に初期化</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/ultrareview</code>
+              <span class="cmd-desc">マルチエージェントによる多角的レビュー</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/simplify</code>
+              <span class="cmd-desc">変更コードの品質・効率を改善</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/schedule</code>
+              <span class="cmd-desc">タスクをスケジュール登録・管理</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/loop</code>
+              <span class="cmd-desc">指定間隔でコマンドを定期実行</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/update-config</code>
+              <span class="cmd-desc">settings.json を対話的に設定</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+            <div class="cmd-card">
+              <code class="cmd-name">/fewer-permission-prompts</code>
+              <span class="cmd-desc">よく使うツールを自動許可リストに追加</span>
+              <span class="cmd-badge cmd-badge-skill">スキル</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="shortcuts-card fade-in">
+        <h3>&#9875; キーボードショートカット</h3>
+        <div class="shortcuts-grid">
+          <div class="shortcut">
+            <div class="shortcut-keys">
+              <kbd>Ctrl</kbd><span class="shortcut-sep">+</span><kbd>C</kbd>
+              <span class="shortcut-sep">/</span>
+              <kbd>Esc</kbd>
+            </div>
+            <span class="shortcut-desc">処理を中断・キャンセル</span>
+          </div>
+          <div class="shortcut">
+            <div class="shortcut-keys">
+              <kbd>↑</kbd><span class="shortcut-sep">/</span><kbd>↓</kbd>
+            </div>
+            <span class="shortcut-desc">会話履歴をナビゲート</span>
+          </div>
+          <div class="shortcut">
+            <div class="shortcut-keys">
+              <kbd>\</kbd><span class="shortcut-sep">+</span><kbd>Enter</kbd>
+            </div>
+            <span class="shortcut-desc">複数行入力モード</span>
+          </div>
+          <div class="shortcut">
+            <div class="shortcut-keys">
+              <kbd>Shift</kbd><span class="shortcut-sep">+</span><kbd>Tab</kbd>
+            </div>
+            <span class="shortcut-desc">編集を自動承認（Auto-accept）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">&#9670;</span>
+        <span>Claude Code ガイド</span>
+      </div>
+      <p class="footer-desc">このサイトは Claude Code の初心者向け非公式ガイドです。</p>
+      <div class="footer-links">
+        <a href="https://docs.anthropic.com/ja/docs/claude-code/overview" target="_blank" rel="noopener">公式ドキュメント</a>
+        <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Claude Code Guide</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
